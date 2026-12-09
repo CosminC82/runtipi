@@ -1,0 +1,25 @@
+{
+  "name": "Immich Kiosk",
+  "available": true,
+  "port": 3030,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "immich-kiosk",
+  "description": "Immich Kiosk is a lightweight slideshow for kiosk devices and browsers using Immich as a data source.",
+  "tipi_version": 2,
+  "version": "0.38.1",
+  "categories": [
+    "utilities"
+  ],
+  "short_desc": "Immich Kiosk",
+  "author": "damongolding",
+  "source": "https://github.com/damongolding/immich-kiosk",
+  "website": "https://github.com/damongolding/immich-kiosk",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1792683162000,
+  "updated_at": 1792683162000,
+  "min_tipi_version": "4.7.0"
+}
