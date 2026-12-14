@@ -1,0 +1,22 @@
+# Runtipi publishes the port from config.json (8187) to internal_port (8080).
+services:
+  lightnvr:
+    image: ghcr.io/opensensor/lightnvr:0.51.0
+    # Runtipi creates the data folders as root, but LightNVR runs as 10001:10001.
+    # Starting as root lets the image's entrypoint fix ownership, then drop to
+    # 10001:10001 before LightNVR starts. See README.md in this folder.
+    user: "0:0"
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ}
+      LIGHTNVR_LISTEN: "0.0.0.0:8080"
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/etc/lightnvr
+      - ${APP_DATA_DIR}/data/storage:/var/lib/lightnvr/data
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+
+x-runtipi:
+  schema_version: 2
+  overrides: []

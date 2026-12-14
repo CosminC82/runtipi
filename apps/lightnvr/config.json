@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "name": "LightNVR",
+  "id": "lightnvr",
+  "available": true,
+  "short_desc": "Lightweight open-source network video recorder for RTSP and ONVIF cameras.",
+  "author": "opensensor",
+  "port": 8187,
+  "categories": ["security", "media"],
+  "description": "Lightweight open-source network video recorder for RTSP and ONVIF cameras.",
+  "tipi_version": 1,
+  "version": "0.51.0",
+  "source": "https://github.com/opensensor/lightnvr",
+  "website": "https://lightnvr.com/self-hosted",
+  "exposable": true,
+  "dynamic_config": true,
+  "supported_architectures": ["arm64", "amd64"],
+  "created_at": 1797279251342,
+  "updated_at": 1797279251342,
+  "form_fields": [],
+  "min_tipi_version": "4.7.0"
+}
