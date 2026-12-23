@@ -1,0 +1,29 @@
+# RustNVR's official image has built-in self-signed HTTPS on port 8080.
+# Runtipi maps host port 8188 to that internal port; open https://SERVER:8188.
+# Domain exposure is disabled because its built-in TLS is not plain HTTP.
+services:
+  rustnvr:
+    image: ghcr.io/guiyomee/rustnvr:2026.12.02
+    restart: unless-stopped
+    init: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    environment:
+      TZ: ${TZ}
+      RUSTNVR_WEB_PASSWORD: ${RUSTNVR_WEB_PASSWORD}
+      RUSTNVR_WEB_LISTEN: "0.0.0.0:8080"
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/config
+      - ${APP_DATA_DIR}/data/recordings:/data
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+
+x-runtipi:
+  schema_version: 2
+  overrides: []
