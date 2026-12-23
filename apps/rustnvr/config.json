@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "name": "RustNVR",
+  "id": "rustnvr",
+  "available": true,
+  "short_desc": "Lightweight network video recorder for RTSP and ONVIF IP cameras.",
+  "author": "Guiyomee",
+  "port": 8188,
+  "categories": [
+    "security",
+    "media"
+  ],
+  "description": "Rust-based network video recorder for IP cameras with H.264/H.265 recording, motion detection, optional object detection, MQTT/Home Assistant integration and browser management. Uses the official RustNVR Docker image.",
+  "tipi_version": 1,
+  "version": "2026.12.02",
+  "source": "https://github.com/Guiyomee/RustNVR",
+  "website": "https://github.com/Guiyomee/RustNVR",
+  "exposable": false,
+  "dynamic_config": true,
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1798020000000,
+  "updated_at": 1798020000000,
+  "min_tipi_version": "4.7.0",
+  "form_fields": [
+    {
+      "type": "password",
+      "label": "RustNVR admin password",
+      "hint": "Required for the admin account. Use a unique strong password; the initial username is admin.",
+      "required": true,
+      "min": 12,
+      "max": 128,
+      "env_variable": "RUSTNVR_WEB_PASSWORD"
+    }
+  ]
+}
